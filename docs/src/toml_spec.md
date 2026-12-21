@@ -13,8 +13,8 @@ A minimal [TOML](https://toml.io/en/) file must contain the following required f
 * `temperature_kelvin` [integer]: The temperature of the simulation in the range 275-700 Kelvin.
 * `integration_timestep_fs` [integer]: The integration time step used for the simulation in the range 1-20 fs
 * `short_description` [text]: A short (300 characters) description of the simulation
-* `software_name` [text]: Software name, e.g. ACEMD, AMBER, CHARMM, CUSTOM, GROMACS, NAMD, SPONGE
-* `software_version` [text]: Software version (use "NA" for "CUSTOM" software)
+* `software_name` [text]: Software name, one of ACEMD, AMBER, CHARMM, CUSTOM, GROMACS, NAMD, SPONGE
+* `software_version` [text]: Software version, which must be one of the versions listed for that software. Run `mdr-meta spec` (mdr-meta 0.3.31 or later) to see the lists. For example, AMBER accepts 9, 10, 11, 2012, 2014, 2016, 2018, 2020, 2022 and 2024, so write "2022", not "22". CUSTOM accepts only "NA".
 
 ## Optional Fields
 
@@ -44,12 +44,12 @@ The following fields are entirely optional:
 The following [TOML tables](https://toml.io/en/v1.1.0#table) are optional:
 
 * `[water]` (may be omitted, but all fields required if present)
-    * `model` [required, text]: Water model used for the simulation, e.g., TIP3P, TIP4P
+    * `model` [required, text]: Water model used for the simulation, which must be one of the names `mdr-meta spec` lists, e.g., TIP3P, TIP4P, SPC/E, OPC
     * `density_kg_m3` [required, floating-point number]: Water density in the simulation in the range 900-1100 kg/m3
 * `[[additional_files]]` (can be repeated)
     * `file_name` [required, text]: File name
     * `file_type` [required, text]: Additional file type, e.g., Input, Structure, Trajectory, Topology, Periodic boundary condition, Restart, Logs, Checkpoint, Parameters, User defined file, Miscellaneous
-    * `file_description` [optional, text]: Comments or description of the file
+    * `description` [optional, text]: Comments or description of the file
 * `[[ligands]]` (can be repeated)
     * `name` [required, text]: Name of the ligand
     * `smiles` [text]: SMILES string for the ligand. Required unless you give `inchi` instead.
@@ -58,7 +58,7 @@ The following [TOML tables](https://toml.io/en/v1.1.0#table) are optional:
         * A SMILES derived from an InChI will not be the string you would have written. SMILES has no canonical form, so the atom ordering and ring numbering come from the conversion; the molecule is the same one, and the InChIKey is what identifies it.
         * **If you validate with `mdr-meta`,** note that releases up to and including v0.3.23 require `smiles` and reject a ligand declared only by `inchi`, even though the archive itself accepts it. Give `smiles` as well, or use a later release.
 * `[[solutes]]` (can be repeated)
-    * `name` [required, text]: Solute name, e.g., Cl-, K+, Na+, Phosphoric acid, Urea,
+    * `name` [required, text]: Solute name, one of Cl-, Cl, K+, K, Na+, Na, Phosphoric acid, Urea
     * `concentration_mol_liter` [required, floating-point number]: Solute concentration in the range 0-1 mol/liter
 * `[[papers]]` (can be repeated, or use dois)
     * `title` [required, text]: Paper title
